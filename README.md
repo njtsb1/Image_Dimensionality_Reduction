@@ -4,11 +4,17 @@ Project developed at Machine Learning Specialist Training Bootcamp, under the gu
 Following the binarization algorithm, implement the process in Python to convert a color image into grayscale (0 to 255) and into a binarized (0 and 255) black-and-white image.
 The original image allows you to visualize both expected outcomes.
 
-- Original:![Original](docs/assets/input.png)
+- **Original**:
 
-- Grayscale:![Grayscale](docs/assets/output_grayscale.png)
+<img width="199" height="199" alt="input" src="https://github.com/user-attachments/assets/672662f6-96fc-4367-a927-410478efdf2f" />
 
-- Binarized:![Binarized](docs/assets/output_binary.png)
+- **Grayscale**:
+
+<img width="199" height="199" alt="output_grayscale" src="https://github.com/user-attachments/assets/58d54d44-c81c-4c8b-869d-38124b3f6d79" />
+
+- **Binarized**:
+
+<img width="199" height="199" alt="output_binary" src="https://github.com/user-attachments/assets/39a73ae1-bcd1-406a-a240-78f759a0d818" />
 
 ## Technologies Used
 
@@ -46,6 +52,6 @@ The original image allows you to visualize both expected outcomes.
 - The demo uses a small Gaussian blur and integral-image approach for adaptive thresholding to keep performance reasonable in the browser.
 - If you want to integrate with your Python dimensionality reduction pipeline, you can export the processed images and feed them into your training scripts.
 
-![Image_Grayscale_&_Binary](docs/assets/Image_Grayscale_&_Binary.png)
+<img width="866" height="551" alt="Image_Grayscale_ _Binary" src="https://github.com/user-attachments/assets/e62ab7d8-2a30-4444-85ee-6dec8299f985" />
 
 [LICENSE](/LICENSE)

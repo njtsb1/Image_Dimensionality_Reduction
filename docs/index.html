@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Image Grayscale & Binary</title>
+  <link rel="stylesheet" href="./src/style.css" />
+  <meta name="description" content="Client-side demo: convert color image to grayscale (0-255) and binary (0/255). Accessible, responsive, multilingual, dark-first." />
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <h1 id="app-title">Image Grayscale & Binary</h1>
+
+      <div class="controls" role="region" aria-label="Controls">
+        <label for="lang" class="visually-hidden">Language</label>
+        <select id="lang" aria-label="Language selector">
+          <option value="en-US">English (EN-US)</option>
+          <option value="pt-BR">Português (PT-BR)</option>
+          <option value="es-ES">Español (ES)</option>
+        </select>
+
+        <button id="theme-toggle" class="icon-btn" aria-pressed="true" aria-label="Toggle dark mode">
+          <!-- Moon icon (dark) and Sun icon (light) are toggled via CSS/JS -->
+          <svg id="icon-moon" class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+          <svg id="icon-sun" class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6.76 4.84l-1.8-1.79L3.17 4.84l1.79 1.8 1.8-1.8zM1 13h3v-2H1v2zm10 9h2v-3h-2v3zM4.84 20.83l1.79-1.79-1.8-1.8-1.79 1.79 1.8 1.8zM20 13v-2h3v2h-3zM17.24 4.84l1.8-1.79 1.79 1.79-1.8 1.8-1.79-1.8zM12 6a6 6 0 100 12 6 6 0 000-12zM19.16 20.83l-1.8-1.8 1.79-1.79 1.8 1.79-1.79 1.8z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" role="main">
+    <section class="uploader" aria-labelledby="uploader-title">
+      <h2 id="uploader-title">Load an image</h2>
+
+      <div class="uploader-controls">
+        <label for="file-input" class="file-label" id="file-label">Choose an image</label>
+        <input id="file-input" type="file" accept="image/*" aria-labelledby="file-label" />
+        <button id="btn-sample" class="btn" type="button">Use sample image</button>
+      </div>
+
+      <div class="options" role="group" aria-label="Binarization options">
+        <label for="method">Method</label>
+        <select id="method" aria-label="Binarization method">
+          <option value="adaptive">Adaptive Gaussian</option>
+          <option value="otsu">Otsu</option>
+        </select>
+
+        <label for="block">Block size</label>
+        <input id="block" type="number" min="3" step="2" value="199" aria-label="Block size for adaptive threshold" />
+
+        <label for="C">C</label>
+        <input id="C" type="number" min="-50" max="50" value="5" aria-label="C constant for adaptive threshold" />
+
+        <button id="process" class="btn primary" type="button">Process</button>
+      </div>
+    </section>
+
+    <section class="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Results</h2>
+
+      <div class="images-grid" role="list">
+        <figure class="image-card" role="listitem">
+          <figcaption>Original</figcaption>
+          <canvas id="canvas-original" width="512" height="512" aria-label="Original image"></canvas>
+        </figure>
+
+        <figure class="image-card" role="listitem">
+          <figcaption>Grayscale (0–255)</figcaption>
+          <canvas id="canvas-gray" width="512" height="512" aria-label="Grayscale image"></canvas>
+        </figure>
+
+        <figure class="image-card" role="listitem">
+          <figcaption>Binary (0 / 255)</figcaption>
+          <canvas id="canvas-binary" width="512" height="512" aria-label="Binary image"></canvas>
+        </figure>
+      </div>
+
+      <div class="actions">
+        <button id="download-gray" class="btn" type="button">Download Grayscale</button>
+        <button id="download-binary" class="btn" type="button">Download Binary</button>
+        <div id="status" class="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>Built by Nivaldo Beirão</p>
+  </footer>
+
+  <script src="./src/script.js" defer></script>
+</body>
+</html>
